@@ -190,11 +190,20 @@ if (n < 2) {
   r2v <- ld_mat[pairs]
   id  <- seq_along(cx)
 
+  t_idx <- which(ld_df$rsid == target)
+  is_target_pair <- (i_vec == t_idx) | (j_vec == t_idx)
+
   diamond_df <- data.frame(
     id = rep(id, each = 4),
     x  = as.vector(rbind(cx - 0.5, cx,        cx + 0.5, cx)),
     y  = as.vector(rbind(cy,       cy + 0.5,  cy,       cy - 0.5)),
-    r2 = rep(r2v, each = 4)
+    r2 = rep(r2v, each = 4),
+    is_target_pair = rep(is_target_pair, each = 4)
+  )
+
+  centres_df <- data.frame(
+    cx = cx, cy = cy, r2 = r2v, is_target_pair = is_target_pair,
+    label = sprintf("%.2f", r2v)
   )
 
   tick_df <- data.frame(idx = seq_len(n),
@@ -208,6 +217,8 @@ if (n < 2) {
   fig_h_in    <- 16
   slot_mm     <- (fig_w_in * 25.4) / n
   label_size  <- max(3, min(7.5, slot_mm / 0.55))
+  ## r2 cell text size: shrinks with n so it fits inside a unit diamond
+  cell_size   <- max(1.6, min(3.6, slot_mm / 1.6))
   max_chars   <- max(nchar(as.character(tick_df$rsid)))
   ## y-headroom (in y-units) needed for the longest vertical label.
   ## Approx: label length in inches = chars * size * 0.353 / 25.4.
@@ -220,17 +231,32 @@ if (n < 2) {
   frac         <- min(0.5, label_in / top_panel_in)
   top_y_units  <- max(4, triangle_y * frac / (1 - frac) + 2)
 
+  ## High-contrast text colour: dark on light fills, white on dark fills.
+  centres_df$txt_color <- ifelse(centres_df$r2 >= 0.55, "white", "grey5")
+
   p_top <- ggplot() +
-    geom_polygon(data = diamond_df,
+    geom_polygon(data = subset(diamond_df, !is_target_pair),
                  aes(x = x, y = y, group = id, fill = r2),
                  color = "white", linewidth = 0.05) +
+    ## target-slice diamonds: same size, red outline
+    geom_polygon(data = subset(diamond_df, is_target_pair),
+                 aes(x = x, y = y, group = id, fill = r2),
+                 color = "red", linewidth = 0.6) +
+    ## r2 numeric labels (2 decimals); target-slice cells in bold
+    geom_text(data = subset(centres_df, !is_target_pair),
+              aes(x = cx, y = cy, label = label, color = txt_color),
+              size = cell_size, fontface = "plain") +
+    geom_text(data = subset(centres_df, is_target_pair),
+              aes(x = cx, y = cy, label = label, color = txt_color),
+              size = cell_size, fontface = "bold") +
+    scale_color_identity() +
     geom_segment(data = tick_df,
-                 aes(x = idx, xend = idx, y = 0, yend = 0.4,
-                     color = is_target),
+                 aes(x = idx, xend = idx, y = 0, yend = 0.4),
+                 color = ifelse(tick_df$is_target, "red", "grey50"),
                  linewidth = 0.4) +
     geom_point(data = tick_df,
-               aes(x = idx, y = 0.7, fill = r2,
-                   size = is_target, shape = is_target),
+               aes(x = idx, y = 0.7, fill = r2, size = r2,
+                   shape = is_target),
                color = "black", stroke = 0.3) +
     geom_text(data = subset(tick_df, !is_target),
               aes(x = idx, y = 1.1, label = rsid),
@@ -244,10 +270,11 @@ if (n < 2) {
     scale_fill_gradientn(
       colours = c("#f7fbff", "#c6dbef", "#6baed6", "#2171b5", "#08306b"),
       limits = c(0, 1), name = expression(r^2)) +
-    scale_color_manual(values = c(`TRUE` = "red", `FALSE` = "grey25"),
-                       guide = "none") +
     scale_shape_manual(values = c(`TRUE` = 23, `FALSE` = 21), guide = "none") +
-    scale_size_manual(values = c(`TRUE` = 3.5, `FALSE` = 2), guide = "none") +
+    scale_size_continuous(range = c(1.5, 6),
+                          limits = c(0, 1),
+                          name = expression(r^2~"vs target"),
+                          breaks = c(0.3, 0.5, 0.7, 0.9)) +
     scale_x_continuous(limits = c(0.5, n + 0.5), expand = c(0, 0)) +
     scale_y_continuous(limits = c(-(n / 2 + 1), top_y_units),
                        expand = c(0.02, 0.02)) +
