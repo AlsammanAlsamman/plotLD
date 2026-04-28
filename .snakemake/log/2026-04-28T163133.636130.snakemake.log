@@ -1,0 +1,108 @@
+Assuming unrestricted shared filesystem usage.
+host: wd00905-101
+Building DAG of jobs...
+Provided cores: 2
+Rules claiming more threads will be scaled down.
+Job stats:
+job           count
+----------  -------
+compute_ld        2
+plot_ld           2
+snp_table         2
+all               1
+total             7
+
+Select jobs to execute...
+Execute 2 jobs...
+[Tue Apr 28 16:31:33 2026]
+localrule compute_ld:
+    input: results/eas/rs34330/region.rds
+    output: results/eas/rs34330/ld.tsv, results/eas/rs34330/ld_matrix.rds
+    log: results\logs\compute_ld_eas_rs34330.log
+    jobid: 2
+    reason: Code has changed since last execution
+    wildcards: population=eas, snp=rs34330
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:31:33 2026]
+localrule compute_ld:
+    input: results/eas/rs4251697/region.rds
+    output: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds
+    log: results\logs\compute_ld_eas_rs4251697.log
+    jobid: 6
+    reason: Code has changed since last execution
+    wildcards: population=eas, snp=rs4251697
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:31:35 2026]
+Finished jobid: 6 (Rule: compute_ld)
+1 of 7 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 16:31:35 2026]
+localrule snp_table:
+    input: results/eas/rs4251697/ld.tsv, resources/gencode.v37lift37.annotation.gff3
+    output: results/eas/rs4251697/table.xlsx
+    log: results\logs\snp_table_eas_rs4251697.log
+    jobid: 9
+    reason: Input files updated by another job: results/eas/rs4251697/ld.tsv
+    wildcards: population=eas, snp=rs4251697
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:31:35 2026]
+Finished jobid: 2 (Rule: compute_ld)
+2 of 7 steps (29%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 16:31:35 2026]
+localrule plot_ld:
+    input: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds, resources/gencode.v37lift37.annotation.gff3
+    output: results/eas/rs4251697/plot.png
+    log: results\logs\plot_ld_eas_rs4251697.log
+    jobid: 5
+    reason: Input files updated by another job: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds
+    wildcards: population=eas, snp=rs4251697
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+Select jobs to execute...
+[Tue Apr 28 16:32:14 2026]
+Finished jobid: 9 (Rule: snp_table)
+3 of 7 steps (43%) done
+Execute 1 jobs...
+[Tue Apr 28 16:32:15 2026]
+localrule snp_table:
+    input: results/eas/rs34330/ld.tsv, resources/gencode.v37lift37.annotation.gff3
+    output: results/eas/rs34330/table.xlsx
+    log: results\logs\snp_table_eas_rs34330.log
+    jobid: 8
+    reason: Input files updated by another job: results/eas/rs34330/ld.tsv
+    wildcards: population=eas, snp=rs34330
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+Select jobs to execute...
+[Tue Apr 28 16:32:17 2026]
+Finished jobid: 5 (Rule: plot_ld)
+4 of 7 steps (57%) done
+Execute 1 jobs...
+[Tue Apr 28 16:32:17 2026]
+localrule plot_ld:
+    input: results/eas/rs34330/ld.tsv, results/eas/rs34330/ld_matrix.rds, resources/gencode.v37lift37.annotation.gff3
+    output: results/eas/rs34330/plot.png
+    log: results\logs\plot_ld_eas_rs34330.log
+    jobid: 1
+    reason: Input files updated by another job: results/eas/rs34330/ld_matrix.rds, results/eas/rs34330/ld.tsv
+    wildcards: population=eas, snp=rs34330
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:33:07 2026]
+Finished jobid: 8 (Rule: snp_table)
+5 of 7 steps (71%) done
+[Tue Apr 28 16:33:11 2026]
+Finished jobid: 1 (Rule: plot_ld)
+6 of 7 steps (86%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 16:33:11 2026]
+localrule all:
+    input: results/eas/rs34330/plot.png, results/eas/rs4251697/plot.png, results/eas/rs34330/table.xlsx, results/eas/rs4251697/table.xlsx
+    jobid: 0
+    reason: Input files updated by another job: results/eas/rs4251697/plot.png, results/eas/rs4251697/table.xlsx, results/eas/rs34330/plot.png, results/eas/rs34330/table.xlsx
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:33:11 2026]
+Finished jobid: 0 (Rule: all)
+7 of 7 steps (100%) done
+Complete log(s): C:\Users\alsammana\Documents\LOCAL_ANALYSIS_HERE\plotLD\.snakemake\log\2026-04-28T163133.636130.snakemake.log

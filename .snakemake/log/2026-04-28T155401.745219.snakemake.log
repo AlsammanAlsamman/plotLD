@@ -1,0 +1,123 @@
+Assuming unrestricted shared filesystem usage.
+host: wd00905-101
+Building DAG of jobs...
+Provided cores: 2
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count
+--------------  -------
+prepare_pop           1
+extract_region        2
+compute_ld            2
+plot_ld               2
+all                   1
+total                 8
+
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 15:54:01 2026]
+localrule prepare_pop:
+    input: C:\Users\alsammana\Documents\LOCAL_ANALYSIS_HERE\refpanel\g1000_eas.bed, C:\Users\alsammana\Documents\LOCAL_ANALYSIS_HERE\refpanel\g1000_eas.bim, C:\Users\alsammana\Documents\LOCAL_ANALYSIS_HERE\refpanel\g1000_eas.fam
+    output: results/cache/g1000_eas.rds, results/cache/g1000_eas.bk
+    log: results\logs\prepare_pop_eas.log
+    jobid: 4
+    reason: Missing output files: results/cache/g1000_eas.rds
+    wildcards: population=eas
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:55:19 2026]
+Finished jobid: 4 (Rule: prepare_pop)
+1 of 8 steps (12%) done
+Select jobs to execute...
+Execute 2 jobs...
+[Tue Apr 28 15:55:19 2026]
+localrule extract_region:
+    input: results/cache/g1000_eas.rds
+    output: results/eas/rs34330/region.rds, results/eas/rs34330/region.bk
+    log: results\logs\extract_region_eas_rs34330.log
+    jobid: 3
+    reason: Missing output files: results/eas/rs34330/region.rds; Input files updated by another job: results/cache/g1000_eas.rds
+    wildcards: population=eas, snp=rs34330
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:55:19 2026]
+localrule extract_region:
+    input: results/cache/g1000_eas.rds
+    output: results/eas/rs4251697/region.rds, results/eas/rs4251697/region.bk
+    log: results\logs\extract_region_eas_rs4251697.log
+    jobid: 7
+    reason: Missing output files: results/eas/rs4251697/region.rds; Input files updated by another job: results/cache/g1000_eas.rds
+    wildcards: population=eas, snp=rs4251697
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:56:14 2026]
+Finished jobid: 7 (Rule: extract_region)
+2 of 8 steps (25%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 15:56:14 2026]
+localrule compute_ld:
+    input: results/eas/rs4251697/region.rds
+    output: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds
+    log: results\logs\compute_ld_eas_rs4251697.log
+    jobid: 6
+    reason: Missing output files: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds; Input files updated by another job: results/eas/rs4251697/region.rds
+    wildcards: population=eas, snp=rs4251697
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:56:14 2026]
+Finished jobid: 3 (Rule: extract_region)
+3 of 8 steps (38%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 15:56:15 2026]
+localrule compute_ld:
+    input: results/eas/rs34330/region.rds
+    output: results/eas/rs34330/ld.tsv, results/eas/rs34330/ld_matrix.rds
+    log: results\logs\compute_ld_eas_rs34330.log
+    jobid: 2
+    reason: Missing output files: results/eas/rs34330/ld.tsv, results/eas/rs34330/ld_matrix.rds; Input files updated by another job: results/eas/rs34330/region.rds
+    wildcards: population=eas, snp=rs34330
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:56:15 2026]
+Finished jobid: 6 (Rule: compute_ld)
+4 of 8 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 15:56:15 2026]
+localrule plot_ld:
+    input: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds, resources/gencode.v37.annotation.gff3
+    output: results/eas/rs4251697/plot.png
+    log: results\logs\plot_ld_eas_rs4251697.log
+    jobid: 5
+    reason: Missing output files: results/eas/rs4251697/plot.png; Input files updated by another job: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds
+    wildcards: population=eas, snp=rs4251697
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:56:16 2026]
+Finished jobid: 2 (Rule: compute_ld)
+5 of 8 steps (62%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 15:56:16 2026]
+localrule plot_ld:
+    input: results/eas/rs34330/ld.tsv, results/eas/rs34330/ld_matrix.rds, resources/gencode.v37.annotation.gff3
+    output: results/eas/rs34330/plot.png
+    log: results\logs\plot_ld_eas_rs34330.log
+    jobid: 1
+    reason: Missing output files: results/eas/rs34330/plot.png; Input files updated by another job: results/eas/rs34330/ld.tsv, results/eas/rs34330/ld_matrix.rds
+    wildcards: population=eas, snp=rs34330
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:56:21 2026]
+Finished jobid: 5 (Rule: plot_ld)
+6 of 8 steps (75%) done
+[Tue Apr 28 15:56:21 2026]
+Finished jobid: 1 (Rule: plot_ld)
+7 of 8 steps (88%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 15:56:21 2026]
+localrule all:
+    input: results/eas/rs34330/plot.png, results/eas/rs4251697/plot.png
+    jobid: 0
+    reason: Input files updated by another job: results/eas/rs34330/plot.png, results/eas/rs4251697/plot.png
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 15:56:21 2026]
+Finished jobid: 0 (Rule: all)
+8 of 8 steps (100%) done
+Complete log(s): C:\Users\alsammana\Documents\LOCAL_ANALYSIS_HERE\plotLD\.snakemake\log\2026-04-28T155401.745219.snakemake.log

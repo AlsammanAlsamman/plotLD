@@ -1,0 +1,50 @@
+Assuming unrestricted shared filesystem usage.
+host: wd00905-101
+Building DAG of jobs...
+Provided cores: 2
+Rules claiming more threads will be scaled down.
+Job stats:
+job        count
+-------  -------
+plot_ld        2
+all            1
+total          3
+
+Select jobs to execute...
+Execute 2 jobs...
+[Tue Apr 28 16:36:24 2026]
+localrule plot_ld:
+    input: results/eas/rs34330/ld.tsv, results/eas/rs34330/ld_matrix.rds, resources/gencode.v37lift37.annotation.gff3
+    output: results/eas/rs34330/plot.png
+    log: results\logs\plot_ld_eas_rs34330.log
+    jobid: 1
+    reason: Forced execution
+    wildcards: population=eas, snp=rs34330
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:36:24 2026]
+localrule plot_ld:
+    input: results/eas/rs4251697/ld.tsv, results/eas/rs4251697/ld_matrix.rds, resources/gencode.v37lift37.annotation.gff3
+    output: results/eas/rs4251697/plot.png
+    log: results\logs\plot_ld_eas_rs4251697.log
+    jobid: 5
+    reason: Forced execution
+    wildcards: population=eas, snp=rs4251697
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:36:58 2026]
+Finished jobid: 5 (Rule: plot_ld)
+1 of 3 steps (33%) done
+[Tue Apr 28 16:36:58 2026]
+Finished jobid: 1 (Rule: plot_ld)
+2 of 3 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Apr 28 16:36:58 2026]
+localrule all:
+    input: results/eas/rs34330/plot.png, results/eas/rs4251697/plot.png, results/eas/rs34330/table.xlsx, results/eas/rs4251697/table.xlsx
+    jobid: 0
+    reason: Input files updated by another job: results/eas/rs34330/plot.png, results/eas/rs4251697/plot.png
+    resources: tmpdir=C:\Users\ALSAMM~1\AppData\Local\Temp
+[Tue Apr 28 16:36:58 2026]
+Finished jobid: 0 (Rule: all)
+3 of 3 steps (100%) done
+Complete log(s): C:\Users\alsammana\Documents\LOCAL_ANALYSIS_HERE\plotLD\.snakemake\log\2026-04-28T163624.492752.snakemake.log

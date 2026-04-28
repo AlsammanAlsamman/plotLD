@@ -1,0 +1,7 @@
+snps: ["rs34330", "rs4251697"]
+pops: ["EAS"]
+distances: 100000
+ld: 0.3
+repanelpathplink: 'C:\Users\alsammana\Documents\LOCAL_ANALYSIS_HERE\refpanel'
+outputfolder: 'results'
+annotation: 'resources/gencode.v37lift37.annotation.gff3'
